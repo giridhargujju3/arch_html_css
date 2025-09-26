@@ -1,9 +1,6 @@
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Upload, FileImage, FileCode, CheckCircle } from "lucide-react";
-import { toast } from "sonner";
 
 interface UploadedFiles {
   image?: File;
@@ -23,12 +20,12 @@ export const FileUploader = ({ onFilesUploaded }: FileUploaderProps) => {
     acceptedFiles.forEach((file) => {
       if (file.type.startsWith('image/')) {
         newFiles.image = file;
-        toast.success(`Image uploaded: ${file.name}`);
+        console.log(`Image uploaded: ${file.name}`);
       } else if (file.name.endsWith('.xml') || file.name.endsWith('.drawio')) {
         newFiles.xml = file;
-        toast.success(`XML file uploaded: ${file.name}`);
+        console.log(`XML file uploaded: ${file.name}`);
       } else {
-        toast.error(`Unsupported file type: ${file.name}`);
+        console.error(`Unsupported file type: ${file.name}`);
       }
     });
 
@@ -50,18 +47,18 @@ export const FileUploader = ({ onFilesUploaded }: FileUploaderProps) => {
   const clearFiles = () => {
     setUploadedFiles({});
     onFilesUploaded({});
-    toast.info("Files cleared");
+    console.log("Files cleared");
   };
 
   return (
     <div className="space-y-4 h-full flex flex-col">
       {/* Drop Zone */}
-      <Card
+      <div
         {...getRootProps()}
-        className={`flex-1 border-2 border-dashed cursor-pointer transition-all duration-300 
-          ${isDragActive 
-            ? 'border-primary bg-primary/5 shadow-glow-primary' 
-            : 'border-border hover:border-primary/50 hover:bg-accent/5'
+        className={`card flex-1 border-2 border-dashed cursor-pointer transition-all duration-300
+          ${isDragActive
+            ? 'border-blue-500 bg-blue-50'
+            : 'border-gray-300 hover:border-blue-300 hover:bg-gray-50'
           }
         `}
       >
@@ -86,16 +83,16 @@ export const FileUploader = ({ onFilesUploaded }: FileUploaderProps) => {
             </>
           )}
         </div>
-      </Card>
+      </div>
 
       {/* Uploaded Files Display */}
       {(uploadedFiles.image || uploadedFiles.xml) && (
-        <Card className="p-4 bg-secondary/20">
+        <div className="card p-4" style={{ backgroundColor: '#f9fafb' }}>
           <div className="flex items-center justify-between mb-3">
             <h4 className="font-medium">Uploaded Files</h4>
-            <Button variant="outline" size="sm" onClick={clearFiles}>
+            <button className="btn btn-outline btn-sm" onClick={clearFiles}>
               Clear All
-            </Button>
+            </button>
           </div>
           
           <div className="space-y-2">
@@ -115,7 +112,7 @@ export const FileUploader = ({ onFilesUploaded }: FileUploaderProps) => {
               </div>
             )}
           </div>
-        </Card>
+        </div>
       )}
     </div>
   );

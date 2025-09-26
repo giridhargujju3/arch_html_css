@@ -1,10 +1,5 @@
 import { useState } from "react";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
 import { Copy, Download, RotateCcw, FileText } from "lucide-react";
-import { toast } from "sonner";
 
 interface XmlEditorProps {
   content: string;
@@ -18,9 +13,9 @@ export const XmlEditor = ({ content, onChange }: XmlEditorProps) => {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(content);
-      toast.success("XML copied to clipboard!");
+      alert("XML copied to clipboard!");
     } catch (error) {
-      toast.error("Failed to copy XML");
+      alert("Failed to copy XML");
     }
   };
 
@@ -34,13 +29,13 @@ export const XmlEditor = ({ content, onChange }: XmlEditorProps) => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    toast.success("XML file downloaded!");
+    alert("XML file downloaded!");
   };
 
   const handleSave = () => {
     onChange(editContent);
     setIsEditing(false);
-    toast.success("XML updated!");
+    alert("XML updated!");
   };
 
   const handleReset = () => {
@@ -99,12 +94,12 @@ export const XmlEditor = ({ content, onChange }: XmlEditorProps) => {
           <span className="font-medium">XML Code</span>
           {content && (
             <div className="flex gap-2">
-              <Badge variant="secondary" className="text-xs">
+              <span className="badge badge-secondary text-xs">
                 {stats.lines} lines
-              </Badge>
-              <Badge variant="secondary" className="text-xs">
+              </span>
+              <span className="badge badge-secondary text-xs">
                 {stats.elements} elements
-              </Badge>
+              </span>
             </div>
           )}
         </div>
@@ -112,30 +107,30 @@ export const XmlEditor = ({ content, onChange }: XmlEditorProps) => {
         <div className="flex items-center gap-2">
           {isEditing ? (
             <>
-              <Button variant="outline" size="sm" onClick={handleReset}>
-                <RotateCcw className="w-4 h-4" />
-              </Button>
-              <Button size="sm" onClick={handleSave} className="bg-gradient-primary">
+              <button className="btn btn-outline btn-sm" onClick={handleReset}>
+                <RotateCcw className="icon" />
+              </button>
+              <button className="btn btn-primary btn-sm" onClick={handleSave}>
                 Save
-              </Button>
+              </button>
             </>
           ) : (
             <>
-              <Button variant="outline" size="sm" onClick={handleCopy} disabled={!content}>
-                <Copy className="w-4 h-4" />
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleDownload} disabled={!content}>
-                <Download className="w-4 h-4" />
-              </Button>
+              <button className="btn btn-outline btn-sm" onClick={handleCopy} disabled={!content}>
+                <Copy className="icon" />
+              </button>
+              <button className="btn btn-outline btn-sm" onClick={handleDownload} disabled={!content}>
+                <Download className="icon" />
+              </button>
             </>
           )}
         </div>
       </div>
 
       {/* XML Content */}
-      <Card className="flex-1 bg-gradient-secondary overflow-hidden">
+      <div className="card flex-1 overflow-hidden" style={{ background: 'linear-gradient(135deg, #f9fafb, #e5e7eb)' }}>
         {content ? (
-          <ScrollArea className="h-full w-full">
+          <div className="scroll-area h-full w-full">
             {isEditing ? (
               <div className="p-4 h-full">
                 <textarea
@@ -154,7 +149,7 @@ export const XmlEditor = ({ content, onChange }: XmlEditorProps) => {
                 </pre>
               </div>
             )}
-          </ScrollArea>
+          </div>
         ) : (
           <div className="flex items-center justify-center h-full text-center p-8">
             <div>
@@ -166,20 +161,19 @@ export const XmlEditor = ({ content, onChange }: XmlEditorProps) => {
             </div>
           </div>
         )}
-      </Card>
+      </div>
 
       {/* Edit Toggle */}
       {content && !isEditing && (
-        <Button
-          variant="outline"
-          className="mt-4 w-full flex-shrink-0"
+        <button
+          className="btn btn-outline mt-4 w-full flex-shrink-0"
           onClick={() => {
             setEditContent(content);
             setIsEditing(true);
           }}
         >
           Edit XML Code
-        </Button>
+        </button>
       )}
     </div>
   );

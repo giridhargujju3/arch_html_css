@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FileUploader } from "./FileUploader";
 import { ArchitectureViewer } from "./ArchitectureViewer";
 import { ChatInterface } from "./ChatInterface";
@@ -16,6 +14,7 @@ export const ArchitectureChatbot = () => {
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFiles>({});
   const [xmlContent, setXmlContent] = useState<string>("");
   const [activeTab, setActiveTab] = useState<string>("upload");
+  const [rightTab, setRightTab] = useState<string>("chat");
 
   const handleFilesUploaded = (files: UploadedFiles) => {
     setUploadedFiles(files);
@@ -53,65 +52,82 @@ export const ArchitectureChatbot = () => {
       {/* Main Content */}
       <div className="flex-1 container mx-auto p-4 grid grid-cols-1 lg:grid-cols-2 gap-6 h-full overflow-hidden">
         {/* Left Panel - File Upload & Architecture Viewer */}
-        <Card className="bg-gradient-card border-border/50 flex flex-col overflow-hidden">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col overflow-hidden">
-            <TabsList className="grid w-full grid-cols-2 bg-secondary/50">
-              <TabsTrigger value="upload" className="flex items-center gap-2">
-                <Upload className="w-4 h-4" />
+        <div className="card flex flex-col overflow-hidden" style={{ background: 'linear-gradient(145deg, #ffffff, #f9fafb)' }}>
+          <div className="tabs flex-1 flex flex-col overflow-hidden">
+            <div className="tab-list">
+              <button
+                className={`tab-trigger ${activeTab === 'upload' ? 'active' : ''}`}
+                onClick={() => setActiveTab('upload')}
+              >
+                <Upload className="icon" />
                 Upload
-              </TabsTrigger>
-              <TabsTrigger value="viewer" className="flex items-center gap-2">
-                <Image className="w-4 h-4" />
+              </button>
+              <button
+                className={`tab-trigger ${activeTab === 'viewer' ? 'active' : ''}`}
+                onClick={() => setActiveTab('viewer')}
+              >
+                <Image className="icon" />
                 Viewer
-              </TabsTrigger>
-            </TabsList>
+              </button>
+            </div>
 
-            <TabsContent value="upload" className="flex-1 p-4 overflow-hidden">
-              <FileUploader onFilesUploaded={handleFilesUploaded} />
-            </TabsContent>
-
-            <TabsContent value="viewer" className="flex-1 p-4 overflow-hidden">
-              <ArchitectureViewer
-                imageFile={uploadedFiles.image}
-                xmlContent={xmlContent}
-                onXmlUpdate={setXmlContent}
-              />
-            </TabsContent>
-          </Tabs>
-        </Card>
-
-        {/* Right Panel - Chat & XML Editor */}
-        <Card className="bg-gradient-card border-border/50 flex flex-col overflow-hidden">
-          <Tabs defaultValue="chat" className="flex-1 flex flex-col overflow-hidden">
-            <TabsList className="grid w-full grid-cols-2 bg-secondary/50">
-              <TabsTrigger value="chat" className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4" />
-                Chat
-              </TabsTrigger>
-              <TabsTrigger value="xml" className="flex items-center gap-2">
-                <FileText className="w-4 h-4" />
-                XML Code
-              </TabsTrigger>
-            </TabsList>
-            
-            <TabsContent value="chat" className="flex-1 p-0 h-full mt-0">
-              <div className="h-full p-4">
-                <ChatInterface 
-                  hasFiles={hasFiles}
+            <div className="tab-content flex-1 p-4 overflow-hidden">
+              {activeTab === 'upload' && (
+                <FileUploader onFilesUploaded={handleFilesUploaded} />
+              )}
+              {activeTab === 'viewer' && (
+                <ArchitectureViewer
+                  imageFile={uploadedFiles.image}
                   xmlContent={xmlContent}
                   onXmlUpdate={setXmlContent}
                 />
-              </div>
-            </TabsContent>
-            
-            <TabsContent value="xml" className="flex-1 p-4 overflow-hidden">
-              <XmlEditor
-                content={xmlContent}
-                onChange={setXmlContent}
-              />
-            </TabsContent>
-          </Tabs>
-        </Card>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel - Chat & XML Editor */}
+        <div className="card flex flex-col overflow-hidden" style={{ background: 'linear-gradient(145deg, #ffffff, #f9fafb)' }}>
+          <div className="tabs flex-1 flex flex-col overflow-hidden">
+            <div className="tab-list">
+              <button
+                className={`tab-trigger ${rightTab === 'chat' ? 'active' : ''}`}
+                onClick={() => setRightTab('chat')}
+              >
+                <MessageSquare className="icon" />
+                Chat
+              </button>
+              <button
+                className={`tab-trigger ${rightTab === 'xml' ? 'active' : ''}`}
+                onClick={() => setRightTab('xml')}
+              >
+                <FileText className="icon" />
+                XML Code
+              </button>
+            </div>
+
+            <div className="tab-content flex-1 overflow-hidden">
+              {rightTab === 'chat' && (
+                <div className="h-full p-4">
+                  <ChatInterface
+                    hasFiles={hasFiles}
+                    xmlContent={xmlContent}
+                    onXmlUpdate={setXmlContent}
+                  />
+                </div>
+              )}
+
+              {rightTab === 'xml' && (
+                <div className="flex-1 p-4 overflow-hidden">
+                  <XmlEditor
+                    content={xmlContent}
+                    onChange={setXmlContent}
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

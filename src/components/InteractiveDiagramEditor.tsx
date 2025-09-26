@@ -1,6 +1,4 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { RotateCcw, Type, Trash2, Save, RotateCw, ZoomIn, ZoomOut, MousePointer, Square, ArrowRight, Copy, Scissors, ClipboardPaste, Undo2, Redo2, Grid3X3, Eye, EyeOff, ChevronDown, ChevronRight, Circle, Triangle, Diamond, Hexagon, Star, Move, ChevronUp } from "lucide-react";
 
 interface InteractiveDiagramEditorProps {
@@ -1729,38 +1727,34 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
         <div className="flex items-center gap-4">
           {/* Tools */}
           <div className="flex gap-1">
-            <Button
-              size="sm"
-              variant={currentTool === 'select' ? 'default' : 'outline'}
+            <button
+              className={`btn btn-sm ${currentTool === 'select' ? 'btn-primary' : 'btn-outline'}`}
               onClick={() => setCurrentTool(currentTool === 'select' ? 'select' : 'select')}
               title="Select Tool (V) - Click to activate"
             >
-              <MousePointer className="w-4 h-4" />
-            </Button>
-            <Button
-              size="sm"
-              variant={currentTool === 'add-block' ? 'default' : 'outline'}
+              <MousePointer className="icon" />
+            </button>
+            <button
+              className={`btn btn-sm ${currentTool === 'add-block' ? 'btn-primary' : 'btn-outline'}`}
               onClick={() => setCurrentTool(currentTool === 'add-block' ? 'select' : 'add-block')}
               title="Add Block (B) - Click to toggle on/off"
             >
-              <Square className="w-4 h-4" />
-            </Button>
-            <Button
-              size="sm"
-              variant={currentTool === 'add-arrow' ? 'default' : 'outline'}
+              <Square className="icon" />
+            </button>
+            <button
+              className={`btn btn-sm ${currentTool === 'add-arrow' ? 'btn-primary' : 'btn-outline'}`}
               onClick={() => setCurrentTool(currentTool === 'add-arrow' ? 'select' : 'add-arrow')}
               title="Add Arrow (A) - Click to toggle on/off"
             >
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button
-              size="sm"
-              variant={currentTool === 'drag' ? 'default' : 'outline'}
+              <ArrowRight className="icon" />
+            </button>
+            <button
+              className={`btn btn-sm ${currentTool === 'drag' ? 'btn-primary' : 'btn-outline'}`}
               onClick={() => setCurrentTool(currentTool === 'drag' ? 'select' : 'drag')}
               title="Drag Tool (D) - Click to toggle on/off"
             >
-              <Move className="w-4 h-4" />
-            </Button>
+              <Move className="icon" />
+            </button>
           </div>
 
           <div className="w-px h-6 bg-border" />
@@ -1768,69 +1762,69 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
           {/* Edit Actions */}
           {selectedElement && (
             <div className="flex gap-1">
-              <Button size="sm" variant="outline" onClick={startEditText} title="Rename">
-                <Type className="w-4 h-4 mr-1" />
+              <button className="btn btn-sm btn-outline" onClick={startEditText} title="Rename">
+                <Type className="icon mr-1" />
                 Rename
-              </Button>
-              <Button size="sm" variant="outline" onClick={rotateSelected} title="Rotate 90°">
-                <RotateCw className="w-4 h-4 mr-1" />
+              </button>
+              <button className="btn btn-sm btn-outline" onClick={rotateSelected} title="Rotate 90°">
+                <RotateCw className="icon mr-1" />
                 Rotate
-              </Button>
-              <Button size="sm" variant="outline" onClick={deleteSelected} title="Delete">
-                <Trash2 className="w-4 h-4 mr-1" />
+              </button>
+              <button className="btn btn-sm btn-outline" onClick={deleteSelected} title="Delete">
+                <Trash2 className="icon mr-1" />
                 Delete
-              </Button>
+              </button>
             </div>
           )}
 
           {/* Clipboard */}
           <div className="flex gap-1">
-            <Button size="sm" variant="outline" onClick={copySelected} disabled={!selectedElement} title="Copy">
-              <Copy className="w-4 h-4" />
-            </Button>
-            <Button size="sm" variant="outline" onClick={cutSelected} disabled={!selectedElement} title="Cut">
-              <Scissors className="w-4 h-4" />
-            </Button>
-            <Button size="sm" variant="outline" onClick={pasteElement} disabled={!clipboard} title="Paste">
-              <ClipboardPaste className="w-4 h-4" />
-            </Button>
+            <button className="btn btn-sm btn-outline" onClick={copySelected} disabled={!selectedElement} title="Copy">
+              <Copy className="icon" />
+            </button>
+            <button className="btn btn-sm btn-outline" onClick={cutSelected} disabled={!selectedElement} title="Cut">
+              <Scissors className="icon" />
+            </button>
+            <button className="btn btn-sm btn-outline" onClick={pasteElement} disabled={!clipboard} title="Paste">
+              <ClipboardPaste className="icon" />
+            </button>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           {/* Undo/Redo */}
-          <Button size="sm" variant="outline" onClick={undo} disabled={historyIndex <= 0} title="Undo (Ctrl+Z)">
-            <Undo2 className="w-4 h-4" />
-          </Button>
-          <Button size="sm" variant="outline" onClick={redo} disabled={historyIndex >= history.length - 1} title="Redo (Ctrl+Y)">
-            <Redo2 className="w-4 h-4" />
-          </Button>
+          <button className="btn btn-sm btn-outline" onClick={undo} disabled={historyIndex <= 0} title="Undo (Ctrl+Z)">
+            <Undo2 className="icon" />
+          </button>
+          <button className="btn btn-sm btn-outline" onClick={redo} disabled={historyIndex >= history.length - 1} title="Redo (Ctrl+Y)">
+            <Redo2 className="icon" />
+          </button>
 
-          <div className="w-px h-6 bg-border" />
+          <div className="w-px h-6 bg-gray-300" />
 
           {/* View Options */}
-          <Button size="sm" variant="outline" onClick={() => setShowGrid(!showGrid)} title="Toggle Grid">
-            <Grid3X3 className="w-4 h-4" />
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => setShowImage(!showImage)} disabled={!imageUrl} title="Toggle Background">
-            {showImage ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-          </Button>
+          <button className="btn btn-sm btn-outline" onClick={() => setShowGrid(!showGrid)} title="Toggle Grid">
+            <Grid3X3 className="icon" />
+          </button>
+          <button className="btn btn-sm btn-outline" onClick={() => setShowImage(!showImage)} disabled={!imageUrl} title="Toggle Background">
+            {showImage ? <Eye className="icon" /> : <EyeOff className="icon" />}
+          </button>
 
-          <div className="w-px h-6 bg-border" />
+          <div className="w-px h-6 bg-gray-300" />
 
           {/* Zoom */}
-          <Button size="sm" variant="outline" onClick={handleZoomOut} title="Zoom Out">
-            <ZoomOut className="w-4 h-4" />
-          </Button>
-          <span className="text-sm font-semibold px-3 py-1 min-w-16 text-center rounded bg-neutral-100 text-neutral-900 border">
+          <button className="btn btn-sm btn-outline" onClick={handleZoomOut} title="Zoom Out">
+            <ZoomOut className="icon" />
+          </button>
+          <span className="text-sm font-semibold px-3 py-1 min-w-16 text-center rounded bg-gray-100 text-gray-900 border">
             {Math.round(scale * 100)}%
           </span>
-          <Button size="sm" variant="outline" onClick={handleZoomIn} title="Zoom In">
-            <ZoomIn className="w-4 h-4" />
-          </Button>
-          <Button size="sm" variant="outline" onClick={undo} disabled={historyIndex <= 0} title="Revert Changes - Undo last action">
-            <RotateCcw className="w-4 h-4" />
-          </Button>
+          <button className="btn btn-sm btn-outline" onClick={handleZoomIn} title="Zoom In">
+            <ZoomIn className="icon" />
+          </button>
+          <button className="btn btn-sm btn-outline" onClick={undo} disabled={historyIndex <= 0} title="Revert Changes - Undo last action">
+            <RotateCcw className="icon" />
+          </button>
         </div>
       </div>
 
@@ -1841,15 +1835,13 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
           {/* Scroll Up Button */}
           {canScrollUp && (
             <div className="absolute top-0 right-0 z-10 bg-white border-l border-b border-gray-200 shadow-sm">
-              <Button 
-                size="sm" 
-                variant="ghost" 
-                className="h-8 w-8 p-0 hover:bg-gray-100"
+              <button
+                className="btn btn-ghost h-8 w-8 p-0 hover:bg-gray-100"
                 onClick={scrollSidebarUp}
                 title="Scroll Up"
               >
-                <ChevronUp className="w-4 h-4" />
-              </Button>
+                <ChevronUp className="icon" />
+              </button>
             </div>
           )}
           
@@ -1885,15 +1877,15 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-gray-900">Scratchpad</span>
               <div className="flex gap-1">
-                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-gray-500 hover:text-gray-900">
+                <button className="btn btn-ghost h-6 w-6 p-0 text-gray-500 hover:text-gray-900">
                   <span className="text-xs">+</span>
-                </Button>
-                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-gray-500 hover:text-gray-900">
+                </button>
+                <button className="btn btn-ghost h-6 w-6 p-0 text-gray-500 hover:text-gray-900">
                   <span className="text-xs">✎</span>
-                </Button>
-                <Button size="sm" variant="ghost" className="h-6 w-6 p-0 text-gray-500 hover:text-gray-900">
+                </button>
+                <button className="btn btn-ghost h-6 w-6 p-0 text-gray-500 hover:text-gray-900">
                   <span className="text-xs">×</span>
-                </Button>
+                </button>
               </div>
             </div>
             <div className="border-2 border-dashed border-gray-300 rounded p-4 text-center text-sm text-gray-500 bg-gray-50">
@@ -2215,15 +2207,15 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
             </button>
             {!sidebarCollapsed.advanced && (
               <div className="p-3 space-y-2">
-                <Button size="sm" variant="outline" className="w-full text-xs hover:bg-blue-50 hover:border-blue-300">
+                <button className="btn btn-outline w-full text-xs hover:bg-blue-50 hover:border-blue-300">
                   Import SVG
-                </Button>
-                <Button size="sm" variant="outline" className="w-full text-xs hover:bg-blue-50 hover:border-blue-300">
+                </button>
+                <button className="btn btn-outline w-full text-xs hover:bg-blue-50 hover:border-blue-300">
                   Export PNG
-                </Button>
-                <Button size="sm" variant="outline" className="w-full text-xs hover:bg-blue-50 hover:border-blue-300">
+                </button>
+                <button className="btn btn-outline w-full text-xs hover:bg-blue-50 hover:border-blue-300">
                   Layer Manager
-                </Button>
+                </button>
               </div>
             )}
           </div>
@@ -2232,15 +2224,13 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
           {/* Scroll Down Button */}
           {canScrollDown && (
             <div className="absolute bottom-0 right-0 z-10 bg-white border-l border-t border-gray-200 shadow-sm">
-              <Button 
-                size="sm" 
-                variant="ghost" 
-                className="h-8 w-8 p-0 hover:bg-gray-100"
+              <button
+                className="btn btn-ghost h-8 w-8 p-0 hover:bg-gray-100"
                 onClick={scrollSidebarDown}
                 title="Scroll Down"
               >
-                <ChevronDown className="w-4 h-4" />
-              </Button>
+                <ChevronDown className="icon" />
+              </button>
             </div>
           )}
         </div>
@@ -2250,7 +2240,7 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
           {/* Text editing overlay */}
           {isEditingText && selectedElement && (
             <div className="absolute top-4 left-4 z-20 bg-white p-3 border rounded-lg shadow-lg">
-              <Input
+              <input
                 value={editText}
                 onChange={(e) => setEditText(e.target.value)}
                 onKeyDown={(e) => {
@@ -2258,12 +2248,12 @@ export const InteractiveDiagramEditor = ({ xml, onXmlUpdate, className, imageFil
                   if (e.key === 'Escape') setIsEditingText(false);
                 }}
                 autoFocus
-                className="w-64"
+                className="input w-64"
                 placeholder="Enter new name"
               />
               <div className="flex gap-2 mt-3">
-                <Button size="sm" onClick={saveTextEdit}>Save</Button>
-                <Button size="sm" variant="outline" onClick={() => setIsEditingText(false)}>Cancel</Button>
+                <button className="btn btn-sm btn-primary" onClick={saveTextEdit}>Save</button>
+                <button className="btn btn-sm btn-outline" onClick={() => setIsEditingText(false)}>Cancel</button>
               </div>
             </div>
           )}

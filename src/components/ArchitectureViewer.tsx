@@ -1,7 +1,4 @@
 import { useState, useEffect } from "react";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ZoomIn, ZoomOut, RotateCcw, Download, Edit3 } from "lucide-react";
 
 import { DiagramViewer } from "./DiagramViewer";
@@ -95,15 +92,15 @@ export const ArchitectureViewer = ({ imageFile, xmlContent, onXmlUpdate }: Archi
       {/* Viewer Controls */}
       <div className="flex items-center justify-between mb-4 p-2 bg-secondary/20 rounded">
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={handleZoomIn} disabled={isShowingUpdate}>
-            <ZoomIn className="w-4 h-4" />
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleZoomOut} disabled={isShowingUpdate}>
-            <ZoomOut className="w-4 h-4" />
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleReset} disabled={isShowingUpdate}>
-            <RotateCcw className="w-4 h-4" />
-          </Button>
+          <button className="btn btn-outline btn-sm" onClick={handleZoomIn} disabled={isShowingUpdate}>
+            <ZoomIn className="icon" />
+          </button>
+          <button className="btn btn-outline btn-sm" onClick={handleZoomOut} disabled={isShowingUpdate}>
+            <ZoomOut className="icon" />
+          </button>
+          <button className="btn btn-outline btn-sm" onClick={handleReset} disabled={isShowingUpdate}>
+            <RotateCcw className="icon" />
+          </button>
           <span className="text-sm text-muted-foreground ml-2">
             {Math.round(scale * 100)}%
           </span>
@@ -112,53 +109,62 @@ export const ArchitectureViewer = ({ imageFile, xmlContent, onXmlUpdate }: Archi
         <div className="flex items-center gap-2">
           {xmlContent && (
             <div className="flex items-center gap-1 mr-2">
-              <Button
-                variant={!isShowingUpdate ? 'secondary' : 'outline'}
-                size="sm"
+              <button
+                className={`btn btn-sm ${!isShowingUpdate ? 'btn-primary' : 'btn-outline'}`}
                 onClick={() => setIsShowingUpdate(false)}
               >
                 Original
-              </Button>
-              <Button
-                variant={isShowingUpdate ? 'secondary' : 'outline'}
-                size="sm"
+              </button>
+              <button
+                className={`btn btn-sm ${isShowingUpdate ? 'btn-primary' : 'btn-outline'}`}
                 onClick={() => setIsShowingUpdate(true)}
               >
                 Updated
-              </Button>
+              </button>
               {isShowingUpdate && (
-                <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" size="sm">
-                      <Edit3 className="w-4 h-4 mr-1" />
-                      Edit
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-6xl max-h-[90vh] overflow-hidden">
-                    <DialogHeader>
-                      <DialogTitle>Manual Architecture Editor</DialogTitle>
-                    </DialogHeader>
-                    <div className="h-[70vh]">
-                      <InteractiveDiagramEditor
-                        xml={xmlContent}
-                        onXmlUpdate={handleXmlUpdate}
-                        imageFile={imageFile}
-                      />
+                <>
+                  <button
+                    className="btn btn-outline btn-sm"
+                    onClick={() => setIsEditDialogOpen(true)}
+                  >
+                    <Edit3 className="icon mr-1" />
+                    Edit
+                  </button>
+                  {isEditDialogOpen && (
+                    <div className="dialog-overlay" onClick={() => setIsEditDialogOpen(false)}>
+                      <div className="dialog-content" onClick={(e) => e.stopPropagation()}>
+                        <div className="dialog-header">
+                          <h3>Manual Architecture Editor</h3>
+                          <button
+                            className="btn btn-ghost"
+                            onClick={() => setIsEditDialogOpen(false)}
+                          >
+                            ×
+                          </button>
+                        </div>
+                        <div className="dialog-body">
+                          <InteractiveDiagramEditor
+                            xml={xmlContent}
+                            onXmlUpdate={handleXmlUpdate}
+                            imageFile={imageFile}
+                          />
+                        </div>
+                      </div>
                     </div>
-                  </DialogContent>
-                </Dialog>
+                  )}
+                </>
               )}
             </div>
           )}
-          <Button variant="outline" size="sm" onClick={downloadImage}>
-            <Download className="w-4 h-4 mr-1" />
+          <button className="btn btn-outline btn-sm" onClick={downloadImage}>
+            <Download className="icon mr-1" />
             Download
-          </Button>
+          </button>
         </div>
       </div>
 
       {/* Image/XML Viewer */}
-      <Card className="flex-1 overflow-hidden bg-gradient-secondary relative">
+      <div className="card flex-1 overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #f9fafb, #e5e7eb)' }}>
         <div className="relative w-full h-full">
           {/* Original Image Layer */}
           <div
@@ -242,11 +248,11 @@ export const ArchitectureViewer = ({ imageFile, xmlContent, onXmlUpdate }: Archi
             )}
           </div>
         </div>
-      </Card>
+      </div>
 
       {/* XML Info & Changes Indicator */}
       {xmlContent && (
-        <Card className="mt-4 p-3 bg-secondary/20 space-y-2">
+        <div className="card mt-4 p-3" style={{ backgroundColor: '#f9fafb' }}>
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">XML Data Loaded</span>
             <span className="text-xs text-muted-foreground">
@@ -266,7 +272,7 @@ export const ArchitectureViewer = ({ imageFile, xmlContent, onXmlUpdate }: Archi
               </p>
             </div>
           )}
-        </Card>
+        </div>
       )}
     </div>
   );

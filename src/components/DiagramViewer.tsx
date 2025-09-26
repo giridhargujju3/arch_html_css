@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Card } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
 import { deflateRaw } from 'pako';
 
@@ -49,18 +48,18 @@ export const DiagramViewer = ({ xml, className }: DiagramViewerProps) => {
   return (
     <div className={`relative w-full h-full ${className}`}>
       {isLoading && (
-        <div className="absolute inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm z-10">
-          <Card className="p-4 flex items-center gap-2">
-            <Loader2 className="w-4 h-4 animate-spin" />
+        <div className="absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-sm z-10">
+          <div className="card p-4 flex items-center gap-2">
+            <Loader2 className="icon animate-spin" />
             <span className="text-sm">Loading updated diagram...</span>
-          </Card>
+          </div>
         </div>
       )}
       {error ? (
         <div className="w-full h-full flex items-center justify-center">
-          <Card className="p-4 text-destructive">
+          <div className="card p-4 text-red-600">
             {error}
-          </Card>
+          </div>
         </div>
       ) : viewerUrl && (
         <iframe

@@ -1,10 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Bot, User, Zap, Trash2 } from "lucide-react";
-import { toast } from "sonner";
 
 interface Message {
   id: string;
@@ -83,7 +78,7 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
     if (!inputValue.trim()) return;
 
     if (!hasFiles) {
-      toast.error("Please upload architecture files first");
+      alert("Please upload architecture files first");
       return;
     }
 
@@ -107,7 +102,7 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
       if (xmlContent) {
         // Ensure XML is properly formatted for draw.io
         if (!xmlContent.includes('mxGraphModel')) {
-          toast.error("The uploaded file doesn't seem to be a valid draw.io diagram");
+          alert("The uploaded file doesn't seem to be a valid draw.io diagram");
           setIsLoading(false);
           return;
         }
@@ -125,7 +120,7 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
         // Update XML content if changes were made
         if (actualChanges.length > 0) {
           onXmlUpdate(modifiedXml);
-          toast.success(`✅ XML Updated! Made ${actualChanges.length} change(s). Check the XML Code tab to see changes.`);
+          alert(`✅ XML Updated! Made ${actualChanges.length} change(s). Check the XML Code tab to see changes.`);
         } else {
           console.log('No changes made. Input may not match patterns.');
         }
@@ -830,7 +825,7 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
     };
     setMessages([defaultMessage]);
     localStorage.setItem('chatMessages', JSON.stringify([defaultMessage]));
-    toast.success("Chat cleared!");
+    alert("Chat cleared!");
   };
 
   return (
@@ -838,21 +833,19 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
       {/* Clear Chat Button */}
       {messages.length > 1 && (
         <div className="flex justify-end p-2">
-          <Button
-            variant="ghost"
-            size="sm"
+          <button
+            className="btn btn-ghost btn-sm text-muted-foreground hover:text-red-500"
             onClick={clearChat}
-            className="text-muted-foreground hover:text-destructive"
           >
-            <Trash2 className="w-4 h-4 mr-1" />
+            <Trash2 className="icon mr-1" />
             Clear Chat
-          </Button>
+          </button>
         </div>
       )}
 
       {/* Chat Messages - Takes remaining space */}
       <div className="flex-1 min-h-0">
-        <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
+        <div className="scroll-area h-full pr-4" ref={scrollAreaRef}>
           <div className="space-y-4 pb-4">
             {messages.map((message) => (
               <div
@@ -867,18 +860,18 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
                   </div>
                 )}
                 
-                <Card
-                  className={`max-w-[80%] p-3 ${
+                <div
+                  className={`card max-w-[80%] p-3 ${
                     message.type === 'user'
-                      ? 'bg-primary text-primary-foreground ml-auto'
-                      : 'bg-secondary/50'
+                      ? 'bg-blue-500 text-white ml-auto'
+                      : 'bg-gray-100'
                   }`}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                   <span className="text-xs opacity-70 mt-2 block">
                     {message.timestamp.toLocaleTimeString()}
                   </span>
-                </Card>
+                </div>
 
                 {message.type === 'user' && (
                   <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
@@ -893,47 +886,47 @@ export const ChatInterface = ({ hasFiles, xmlContent, onXmlUpdate }: ChatInterfa
                 <div className="w-8 h-8 rounded-full bg-gradient-primary flex items-center justify-center">
                   <Zap className="w-4 h-4 text-primary-foreground animate-pulse" />
                 </div>
-                <Card className="p-3 bg-secondary/50">
+                <div className="card p-3 bg-gray-100">
                   <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                   </div>
-                </Card>
+                </div>
               </div>
             )}
           </div>
-        </ScrollArea>
+        </div>
       </div>
 
       {/* Input Area - Fixed at bottom */}
       <div className="flex-shrink-0 bg-transparent" style={{ position: 'sticky', bottom: 0 }}>
         <div className="p-4">
           {!hasFiles && (
-            <Card className="p-3 bg-destructive/10 border-destructive/20 mb-3">
-              <p className="text-sm text-destructive">
+            <div className="card p-3 bg-red-50 border border-red-200 mb-3">
+              <p className="text-sm text-red-600">
                 📁 Please upload your architecture files first to start chatting
               </p>
-            </Card>
+            </div>
           )}
 
           <div className="flex gap-3">
-            <Input
+            <input
+              type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder={hasFiles ? "Ask me to modify your architecture..." : "Upload files first..."}
               disabled={!hasFiles || isLoading}
-              className="flex-1 h-12 text-base bg-transparent border-border/50 focus:border-primary/50 transition-all duration-200"
+              className="input flex-1 h-12 text-base"
             />
-            <Button
+            <button
               onClick={handleSendMessage}
               disabled={!hasFiles || !inputValue.trim() || isLoading}
-              variant="outline"
-              className="h-12 px-6"
+              className="btn btn-outline h-12 px-6"
             >
-              <Send className="w-4 h-4" />
-            </Button>
+              <Send className="icon" />
+            </button>
           </div>
         </div>
       </div>
